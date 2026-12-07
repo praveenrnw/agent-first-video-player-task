@@ -41,20 +41,20 @@ described in text) is shown before the next task starts.
   backoff schedule, timeout, low-buffer threshold) as a const class so tests can shrink it.
 - Done when: `wf check` passes; unit test covers `bufferedAhead` and copyWith.
 
-### T3: Network layer - NetworkProbe, HttpProbe, ReachabilityMonitor, FakeNetwork   [ ] todo
+### T3: Network layer - NetworkProbe, HttpProbe, ReachabilityMonitor, FakeNetwork   [x] done 2026-12-07
 - Files: lib/network/network_probe.dart, lib/network/http_probe.dart, lib/network/reachability_monitor.dart,
   test/fakes/fake_network.dart, test/network/reachability_monitor_test.dart
 - Do: debounced `Stream<bool>` plus `Future<bool> checkNow()`; flapping must not emit a transition until N
   consecutive agreeing probes. Use `fake_async` style time control.
 - Done when: `wf check` passes; tests: debounce, flapping emits nothing, recover after stable up.
 
-### T4: PlayerController - happy path   [ ] todo
+### T4: PlayerController - happy path   [x] done 2026-12-07
 - Files: lib/player/controller/player_controller.dart, test/fakes/fake_engine.dart, test/player/controller_happy_test.dart
 - Do: load, play, pause, stop (seek 0 + pause, status `stopped`), seekBy(+/-10s) clamped to [0, duration], seekTo,
   mirroring engine snapshots into `PlayerState`.
 - Done when: `wf check` passes; tests: play, pause, stop, +10, -10, clamp at 0, clamp at duration.
 
-### T5: PlayerController - reconnect state machine   [ ] todo
+### T5: PlayerController - reconnect state machine   [x] done 2026-12-07
 - Files: lib/player/controller/player_controller.dart (change), test/player/controller_reconnect_test.dart
 - Do: implement drop handling, backoff, timeout, retry, engine-error reload and seek-back, intent preservation.
 - Tests (each a named case): drop while playing with buffer left keeps playing; buffer exhausted -> reconnecting ->
@@ -63,20 +63,20 @@ described in text) is shown before the next task starts.
   engine error state -> reload and seek back; restore paused intent after reload.
 - Done when: `wf check` passes and all cases above are green.
 
-### T6: UI - controls, badge, seek bar, readouts, Retry   [ ] todo
+### T6: UI - controls, badge, seek bar, readouts, Retry   [x] done 2026-12-07
 - Files: lib/ui/player_page.dart, lib/ui/status_badge.dart, lib/ui/transport_controls.dart,
   lib/ui/seek_bar.dart, lib/main.dart (real app wiring)
 - Do: widgets driven by `PlayerState`; Retry button only when `failed`; "Reconnecting..." overlay; buffered-ahead
   seconds text; semantic labels, 48dp targets.
 - Done when: `wf check` passes; app runs in Chrome with all controls working.
 
-### T7: Widget tests   [ ] todo
+### T7: Widget tests   [x] done 2026-12-07
 - Files: test/ui/*.dart
 - Do: badge text/colour per status, controls enabled/disabled per status, Retry visible only in failed,
   seek bar shows position/duration, buffered readout.
 - Done when: `wf check` passes, all nine statuses covered.
 
-### T8: Manual Chrome checklist and docs   [ ] todo
+### T8: Manual Chrome checklist and docs   [x] done 2026-12-07
 - Files: docs/manual-checklist.md, docs/STATE.md, docs/HANDOFF.md, AGENTS.md
 - Do: DevTools Network (Slow 3G, then Offline and back) steps for playing / paused / stopped / seeking / buffering;
   expected badge and behaviour per row. Run what can be run in the browser pane and record results.
