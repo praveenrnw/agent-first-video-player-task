@@ -1,39 +1,24 @@
-# Handoff
+# Handoff: video player
 
-updated: 2026-12-07 · branch: master (nothing committed since T2)
+## Built
 
-## Goal and done check
-Flutter web POC: video from a static MP4 keeps playing or auto-recovers when the network drops.
-Done = unit + widget tests green, `wf check` clean, manual Chrome checklist run. ALL MET (build phase complete).
+- A video player with play, pause, stop, 10-second skip back and forward, and a seek bar.
+- It shows how many seconds of video are already loaded ("buffered ahead").
+- If the network drops, it keeps playing the loaded part. When the network returns, it continues from the same spot.
+- If it can't reconnect within 60 seconds, it shows a Retry button.
 
-## Where we are
-T1-T8 DONE. `wf check` passes; 86 tests. Manual checklist `docs/manual-checklist.md`: 11/11 PASS (run live in the
-browser pane with `tools/flaky_proxy.py` cutting the connection; findings F1-F4 recorded there).
-Two real-engine bugs were found by the live run and fixed: (F2) `VideoPlayerEngine` polls `controller.position` every
-500 ms because `video_player_web` only refreshes buffered ranges on position reads; (F3) `PlayerController` holds the last
-healthy position/duration/buffer while the engine is in error or reloading (`_lastGood`, `_shown`).
-Also added: `kVideoUrl` (`--dart-define=VIDEO_URL=...`) in `lib/core/config.dart`; `tools/flaky_proxy.py`.
-Decision (user confirmed): drop while paused/stopped shows `offline`.
+## Verified
 
-## Next step
-1. `wf-review` on the full diff (everything is uncommitted: lib/, test/, tools/, docs/, platform folders).
-2. Commit on master (user chose to stay on it); `.gitignore` already exists. Do not commit `build/`.
-3. Not covered by the run: DevTools Offline toggle in the user's own Chrome (real sample URL, slow host), a 10 min soak,
-   Android/iOS/desktop engines (only the web engine exists; platform code sits behind `PlayerEngine`/`NetworkProbe`).
-Known nits: `HttpProbe` client not closed on dispose; the flaky proxy prints a traceback when the browser resets a connection.
+- Play, pause, stop, forward and back work.
+- 10-second skip and "buffered ahead" work when the network drops and when there is no network.
 
-## Read first
-- `docs/manual-checklist.md` (results and findings), `lib/player/controller/player_controller.dart` (class doc),
-  `lib/player/engine/video_player_engine.dart`, `AGENTS.md`
+## Unfinished
 
-## Decisions (also in STATE.md)
-- Sample URL on distribution.bbb3d.renderfarming.net (Google bucket 403; the host serves ~330 KB/s, below the bitrate).
-- No connectivity_plus (probe only). Monitor starts optimistic (reachable). Engine `load()` never throws; load timeout 20 s.
+- Unusual cases are not checked, such as how retries behave with video still loaded when the network drops.
+- No integration tests (tests that run a whole flow from start to end).
 
-## Gotchas
-- Port 5000 is macOS AirPlay; use 8099. Debug `flutter run -d web-server` blanks in the pane; use the release build.
-- Browser caches the video by URL: change `?v=` when the test clip changes.
-- Flutter canvas: page text is empty in the pane; verify with screenshots or the `<video>` element via JS.
+## Unsure or untested
 
-## Questions for the user
-None open.
+- When the network was switched on and off quickly, I checked only the final result, not what happened during the switching.
+- I expected 10 seconds of loaded video and 3 retries. That is not how it works: the browser decides how much to load,
+  and retrying stops after 60 seconds.
